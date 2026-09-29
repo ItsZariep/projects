@@ -1,70 +1,79 @@
 ---
 title: QRunSvMgr
 section: Qt
-description: "Runit service manager GUI"
-releases: false
+description: "Qt6-based running services manager"
 ---
 
-# qrunsvmgr
+# QRunSvMgr
 
-> System service manager GUI (Qt6)
+**Q**t6 **Run**ning **S**er**v**ices **M**a**n**age**r**
 
-`qrunsvmgr` is a lightweight graphical interface for managing system services. It provides a simple way to start, stop, and monitor your system services.
+> System services manager 
 
+`qrunsvmgr` is a lightweight graphical interface for managing system services. It lets you easily start, stop, and monitor services.
 
-## Features:
+## Features
 
 - [x] Start, stop, and restart services
 - [x] Enable and disable services
 - [x] View service logs
-- [x] refresh status monitoring
+- [x] Live status monitoring
 - [x] Search and filter services
 - [x] Manage user services
-- [x] View services status
-- [x] Different backends
+- [x] Multiple backends
+
+## Backends
+
+`qrunsvmgr` was originally built exclusively for `runit`. Thanks to its IPC design, the GUI works with any backend that speaks the same protocol.
+
+- Runit
+- Dinit (requires [libdinitctl](https://github.com/chimera-linux/libdinitctl))
+- Systemd (requires [dbus](https://www.freedesktop.org/wiki/Software/dbus/))
+
+> [!NOTE]
+> This program does **not** rely on the system `sv` command for runit. It includes its own implementation for managing runit services directly.
+
+> [!NOTE]
+> Have you written a backend? Let me know by opening an issue that links to your repository, or submit a PR if you'd like it to become part of `qrunsvmgr`.
 
 ## Building
 
-```
+```sh
 git clone https://codeberg.org/itszariep/qrunsvmgr
-cd qrunsvmgr/src
-```
-```
-mkdir build
-cd build
-```
-```
-cmake ..
-```
-```
-cmake --build .
+cd qrunsvmgr
 ```
 
- You will have: `qrunsvmgr-qt`, `qrunsvmgr-helper-runit`/`qrunsvmgr-helper-dinit` and `qrunsvgr`. use the last for easily launching the program, with --{init} as argument, for example:
- 
- ```
- qrunsvmgr --runit
- ```
- or
- ```
- qrunsvmgr --dinit
- ```
- 
-## Backends
+```sh
+cmake -B build
+cmake --build build
+```
 
-Originally, QRunsvMgr was going to be exclusively for `runit`, however, due to the IPC structure I created, I realized that I could make the backend run in a different way and the GUI would still be compatible.
+This produces the following binaries:
 
-- [x] Runit
-- [x] Dinit (requires [libdinitctl](https://github.com/chimera-linux/libdinitctl))
+- `qrunsvmgr`: a launcher script that detects your init system and starts the matching helper
+- `qrunsvmgr-qt`: the Qt GUI (requires a helper to work)
+- `qrunsvmgr-helper-runit`, `qrunsvmgr-helper-dinit`, `qrunsvmgr-helper-systemd`: the backend helpers (depending on which are enabled)
 
-> [!NOTE]
-> If you have written a backend, please make me know as an issue (linking your repository), or as a PR if you are OK with being part of qrunsvmgr code
+### Enabling or disabling backends
 
-> [!NOTE]
-> This program does NOT rely in system `sv` command for runit, It includes an alternate implementation for managing Runit services directly.
+Pass these options to `cmake` when configuring:
 
-If you want to disable/enable a backend, modify CMakeLists.txt or use `-DBUILD_RUNIT_HELPER=OFF` or `-DBUILD_DINIT_HELPER=OFF` arguments for `cmake`
+```sh
+cmake -B build -DBUILD_DINIT_HELPER=ON -DBUILD_RUNIT_HELPER=ON
+```
 
-## Setting up
+| Option | Default |
+| --- | --- |
+| `-DBUILD_RUNIT_HELPER=ON/OFF` | `ON` |
+| `-DBUILD_DINIT_HELPER=ON/OFF` | `OFF` |
+| `-DBUILD_SYSTEMD_HELPER=ON/OFF` | `OFF` |
 
-You need to configure Runit service paths according to how your system is configured, see [Runit paths](https://codeberg.org/ItsZariep/qrunsvmgr/wiki/Runit) for more information.
+## Setup
+
+### Runit
+
+Configure the runit service paths to match your system. See the [Runit paths](https://codeberg.org/ItsZariep/qrunsvmgr/wiki/Runit) wiki page for details.
+
+### Systemd
+
+A running `dbus` session is required for the program to work properly.
