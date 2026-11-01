@@ -1,5 +1,5 @@
 ---
-title: zwpanel
+title: ZWPanel
 section: Other
 description: "Lightweight Wayland panel"
 releases: false
