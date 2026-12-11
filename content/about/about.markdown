@@ -20,4 +20,4 @@ Besides programming and operating systems, I really enjoy PC video games.
 | **[![Hugo](https://raw.githubusercontent.com/gohugoio/hugo/refs/heads/master/docs/static/favicon.ico) Hugo](https://gohugo.io/)** | A static site generator |
 | **[![Tessera](/assets/projects/tessera/favicon.ico) Tessera](https://codeberg.org/ItsZariep/Tessera)** | A Hugo theme created by me |
 | **[![zero-md](https://raw.githubusercontent.com/zerodevx/zero-md/main/docs/favicon.png) zero-md](https://zerodevx.github.io/zero-md/)** | A vanilla markdown-to-HTML web component |
-| **[![Badgers](https://raw.githubusercontent.com/SplittyDev/spacebadgers/refs/heads/main/badgers-web/src/app/favicon.ico) Badgers](https://badgers.space/)** | A fast badges generator |
+| **[![Badgen](https://badgen.net/statics/favicon.png#ud_favicon) Badgen](https://badgen.net/)** | Fast badge generating service |

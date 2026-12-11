@@ -1,3 +1,16 @@
+{{ if eq .RelPermalink "/about/about/" }}
+<style>
+	img {
+		width: 48px !important;
+	}
+	strong a {
+		display: flex;
+		align-items: center;
+		gap: 1rem;
+	}
+</style>
+{{ end }}
+
 {{ $layout := .Params.layout }}
 
 {{ if eq $layout "post" }}
